@@ -1,0 +1,28 @@
+diff --git a/src/app.py b/src/app.py
+index 510b99a..3368337 100644
+--- a/src/app.py
++++ b/src/app.py
+@@ -21,10 +21,21 @@ def index():
+     domain = request.args.get("domain") or request.form.get("domain")
+     if domain:
+         try:
++            if not domain.replace(".", "").replace("-", "").isalnum():
++                raise ValueError("Invalid hostname.")
++
+             command = ["ping", "-c", "1", domain]
+-            output = subprocess.getoutput(" ".join(command))
+-        except Exception as e:
++            #Change to subprocess.run
++            result = subprocess.run(command, text=True, capture_output=True, check=True)
++            output = result.stdout
++
++        except subprocess.CalledProcessError:
++            output = "Ping request failed."
++        except ValueError as e:
+             output = f"Error: {e}"
++        except Exception as e:
++            output = f"Unexpected error: {e}"
++
+     return render_template("index.html", output=output)
+ 
+ if __name__ == "__main__":

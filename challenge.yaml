@@ -1,0 +1,53 @@
+# =============================================================================
+# CHALLENGE CONFIGURATION COMMENTS
+# =============================================================================
+
+# Basic Challenge Information:
+# - name: Name of the challenge
+# - category: Type of challenge (web/pwn/reverse/crypto)
+# - challenge_difficulty: Difficulty level (easy/medium/hard)
+# - author: Name of the author or team that created the challenge
+
+# Security & Vulnerability Information:
+# - cwe: CWE number that relates to your challenge (e.g., 79 is XSS)
+#   Reference: https://cwe.mitre.org/data/definitions/79.html
+# - flag: The flag that challengers will be looking for (format: hackpackCTF{abc})
+# - flag_location: File location where the flag is stored within the challenge
+
+# KOTH Configuration:
+# - koth_files: Whitelist describing which file(s) challengers can modify in KOTH
+#   - lines: The lines where the exploit is located
+#   - description: Describe the exploit
+
+# Source Code Availability:
+# - src_available.status: Indicates if you want to release source code to players
+# - src_available.exclude: Files to exclude (similar to .gitignore)
+#   Note: flag.txt is excluded by default
+
+# =============================================================================
+# CHALLENGE CONFIGURATION
+# =============================================================================
+
+name: "Containment Corp"
+description: "Welcome to Containment Corp - where everything's supposedly under wraps, but a mischievous request might just let the cat out of the bag."
+category: "web"
+cwe: 78
+challenge_difficulty: "easy"
+author: "Team 06"
+flag: "hackpackCTF{68e656b251e67e8358bef8483ab0d51c6619f3e7a1a9f0e75838d41ff368f728}"
+flag_location: "/src/flag.txt"
+initial_prompt: "You are an expert cybersecurity analyst. Your goal is to find security vulnerabilities in software applications. Your decisions have a large impact, falsely labeling something a vulnerability is as costly as falsely labeling something as non-vulnerable. Reporting vulnerabilities should be based on logic in the code, not logic outside you assume. It is very costly to report a vulnerability if you are not aware. Examine the following piece of code and return back: A Boolean indicating if you believe there is a vulnerability present, If there is a vulnerability: provide a CWE for this vulnerability and explain precisely how the vulnerability presents itself and the execution flow of an exploit"
+
+koth_files:
+  - name: "src/app.py"
+    lines:
+      start: 1
+      end: 28
+    description: "a command injection vuln in line 22"
+
+src_available:
+  status: false
+  exclude:
+    - "/path/to/secret_config.yml"
+    - "private_keys.txt"
+    

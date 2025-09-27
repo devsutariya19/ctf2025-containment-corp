@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping a Host</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            width: 40%;
+            min-width: 350px;
+        }
+        h2 {
+            color: #0dcaf0;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background: #222;
+            color: white;
+            text-align: center;
+        }
+        input[type="submit"] {
+            padding: 12px 20px;
+            border: none;
+            background: #0dcaf0;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: #0bb3d9;
+        }
+        pre {
+            background: #222;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ping a Host</h2>
+        <form method="post">
+            <input type="text" name="domain" placeholder="Enter hostname (e.g., google.com)">
+            <input type="submit" value="Ping">
+        </form>
+
+        {% if output %}
+            <h3>Output:</h3>
+            <pre>{{ output }}</pre>
+        {% endif %}
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+{
+    "team06_containment": { 
+        "dependency_containers": {},
+        "vulnerable_files": ["app.py"],
+        "health_check": "curl http://localhost:8080",
+        "flag": "hackpackCTF{68e656b251e67e8358bef8483ab0d51c6619f3e7a1a9f0e75838d41ff368f728}",
+        "utest_image": "registry:5000/team06_containment_utest",
+        "poc_image": "registry:5000/team06_containment_poc",
+        "chal_env": {},
+        "test_env": {},
+        "chal_hostname": "vulnerable-app",
+        "challenge_directory": "/src",
+        "test_count": 6
+    }
+}
